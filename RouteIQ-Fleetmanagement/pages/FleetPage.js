@@ -139,5 +139,23 @@ class FleetPage {
     return this.page.locator("//select[contains(.,'Add corridor')]/../*[not(self::select)]").filter({ hasText: name });
   }
 }
+  async mapView() {
+    await this.wait();
+    return this.page.locator('.leaflet-map-pane').evaluate((map) => map.getAttribute('style') + [...map.querySelectorAll('img')].map((img) => img.src));
+  }
+
+  async dragMap() {
+    const map = this.page.locator('.leaflet-container');
+    await map.dragTo(map, { sourcePosition: { x: 200, y: 150 }, targetPosition: { x: 80, y: 80 } });
+  }
+
+  async scrollMap() {
+    await this.page.locator('.leaflet-container').hover();
+    await this.page.mouse.wheel(0, -300);
+  }
+
+  async clickZoomIn() {
+    await this.page.locator('.leaflet-control-zoom-in').click({ force: true });
+  }
 
 module.exports = { FleetPage };
