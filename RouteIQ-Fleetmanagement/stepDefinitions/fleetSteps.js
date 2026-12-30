@@ -332,4 +332,24 @@ AfterAll(async function () {
   if (fleet) {
     await fleet.page.context().browser().close();
   }
+  let mapBefore;
+
+When('User drags the map', async function () {
+  mapBefore = await fleet.mapView();
+  await fleet.dragMap();
+});
+
+When('User scrolls on the map', async function () {
+  mapBefore = await fleet.mapView();
+  await fleet.scrollMap();
+});
+
+When('User clicks the map zoom button', async function () {
+  mapBefore = await fleet.mapView();
+  await fleet.clickZoomIn();
+});
+
+Then('Map should change', async function () {
+  assert.ok((await fleet.mapView()) !== mapBefore, 'map did not change');
+});
 });
