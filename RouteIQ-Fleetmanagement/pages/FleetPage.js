@@ -6,7 +6,7 @@ class FleetPage {
     await this.page.waitForTimeout(config.pageWait);
   }
 
-  // takes the already logged in browser page
+
   setPage(page) {
     this.page = page;
     this.addButton = page.locator("//button[contains(.,'Add vehicle')]");
@@ -36,7 +36,7 @@ class FleetPage {
     }
   }
 
-  // click Continue on every page till the dashboard button comes
+
   async completeOnboarding() {
     const dashboard = this.page.locator("//button[contains(.,'Enter Operations Dashboard')]");
     for (let i = 0; i < 6; i++) {
