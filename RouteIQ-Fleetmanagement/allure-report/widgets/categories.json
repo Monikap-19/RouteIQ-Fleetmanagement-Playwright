@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"1f27b1ef4722a19cba4410e820b595ac","name":"App defects","statistic":{"failed":6,"broken":1,"skipped":0,"passed":0,"unknown":0,"total":7}},{"uid":"3c99eba1629553b784d52968e9f1ccee","name":"Other failures","statistic":{"failed":0,"broken":1,"skipped":0,"passed":0,"unknown":0,"total":1}}]}

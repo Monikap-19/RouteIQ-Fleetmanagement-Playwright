@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"037907451c9d2d98a72b0bb2fe373994","name":"Fleet Management","statistic":{"failed":5,"broken":0,"skipped":0,"passed":25,"unknown":0,"total":30}},{"uid":"14102d61eef2af473312d4f91dec531b","name":"Login","statistic":{"failed":1,"broken":2,"skipped":0,"passed":7,"unknown":0,"total":10}}]}

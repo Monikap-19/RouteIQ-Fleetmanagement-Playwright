@@ -1,0 +1,5 @@
+case,reg,model,power,payload,volume,bodyType,obd,odometer,fuel,driver,corridor,error
+empty number,,Tata ACE,Diesel,1000,10,Dry Van,OBD-IN-88914-B,0,100,1,1,Please fill
+empty model,TN-04-1794,,Diesel,1000,10,Dry Van,OBD-IN-88914-B,0,100,1,1,Please fill
+zero payload,TN-04-1794,Tata ACE,Diesel,0,10,Dry Van,OBD-IN-88914-B,0,100,1,1,greater than 0
+fuel above 100,TN-04-1794,Tata ACE,Diesel,1000,10,Dry Van,OBD-IN-88914-B,0,150,1,1,less than or equal|100

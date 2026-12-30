@@ -1,0 +1,1 @@
+Message: Vehicle deleted.

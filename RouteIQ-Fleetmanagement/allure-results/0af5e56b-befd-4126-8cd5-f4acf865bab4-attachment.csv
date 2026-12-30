@@ -1,0 +1,6 @@
+case,org,email,password,text,error
+empty org code,,testingteamkiaq@gmail.com,Testing@123456,Sign in to RouteIQ,Please fill|not allowed to be empty|required
+empty email,MAH-LOGIX,,Testing@123456,Sign in to RouteIQ,Please fill|not allowed to be empty|required
+empty password,MAH-LOGIX,testingteamkiaq@gmail.com,,Sign in to RouteIQ,Please fill|not allowed to be empty|required
+wrong password,MAH-LOGIX,testingteamkiaq@gmail.com,Wrong@123,Sign in to RouteIQ,invalid|incorrect|password
+wrong org code,WRONG-CODE,testingteamkiaq@gmail.com,Testing@123456,Sign in to RouteIQ,organi|invalid
