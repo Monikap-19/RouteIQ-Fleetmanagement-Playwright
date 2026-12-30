@@ -1,6 +1,6 @@
 @login
 Feature: Login
-
+//Login
   @positive @integration
   Scenario Outline: Positive - valid login
     Given User launches the browser
@@ -31,7 +31,7 @@ Feature: Login
     Examples:
       | org       | email                     | password       | title                  | hub                  | url             |
       | MAH-LOGIX | testingteamkiaq@gmail.com | Testing@123456 | Select operational hub | Bhiwandi central hub | app\|onboarding |
-
+//Hub selection
   @positive @integration
   Scenario Outline: Positive - select the secondary hub
     Given User launches the browser
@@ -83,7 +83,7 @@ Feature: Login
       | wrong password | MAH-LOGIX  | testingteamkiaq@gmail.com | Wrong@123      | Sign in to RouteIQ | invalid\|incorrect\|password                   |
       | wrong org code | WRONG-CODE | testingteamkiaq@gmail.com | Testing@123456 | Sign in to RouteIQ | organi\|invalid                                |
 
-  # Choose the Google account by hand
+ //Continue with sso
   @negative @functional @manual
   Scenario Outline: Negative - Continue with SSO
     Given User launches the browser
