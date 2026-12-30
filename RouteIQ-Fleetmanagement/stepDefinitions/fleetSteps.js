@@ -1,6 +1,6 @@
 const { Given, When, Then, After, AfterAll } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const assert = require('assert'); // assert failures are shown red in Allure
+const assert = require('assert'); 
 const { LoginPage } = require('../pages/LoginPage');
 const { FleetPage } = require('../pages/FleetPage');
 
