@@ -1,5 +1,6 @@
 @fleet
 Feature: Fleet Management
+//Login
   @positive @integration
   Scenario Outline: Positive - login and open Fleet Management
     Given User launches the browser
@@ -20,7 +21,7 @@ Feature: Fleet Management
 
     Background:
       Given User is on the Fleet Management page
-
+//Tabs
     @positive @functional
     Scenario Outline: Positive - <tab> tab shows the vehicle list
       When User clicks the "<tab>" tab
@@ -44,7 +45,7 @@ Feature: Fleet Management
         | Delayed     | No vehicles match the selected filters |
         | Offline     | No vehicles match the selected filters |
         | Maintenance | No vehicles match the selected filters |
-
+//Dropdown
     @positive @functional
     Scenario Outline: Positive - zone dropdown selects every option
       When User clicks the "<dropdown>" dropdown
@@ -88,7 +89,7 @@ Feature: Fleet Management
       Examples:
         | dropdown    | option1 | option2 | option3 | option4         |
         | Powertrains | Diesel  | CNG     | EV      | All Powertrains |
-
+//Export CSV
    @positive @functional
     Scenario Outline: Positive - export CSV
       When User waits for the Export CSV button
@@ -98,7 +99,8 @@ Feature: Fleet Management
       Examples:
         | type |
         | .csv |
-
+        
+//Fillter vehicle
     @positive @functional
     Scenario Outline: Positive - filter vehicle number
       When User searches the vehicle number "<number>"
@@ -117,7 +119,8 @@ Feature: Fleet Management
         | number     |
         | XX-00-0000 |
         | ABCDEFGH   |
-
+        
+//Add vehicle
     @positive @integration
     Scenario Outline: Positive - add vehicle
       When User clicks the Add vehicle button
@@ -190,11 +193,15 @@ Feature: Fleet Management
         | zero payload      | TN-04-1794 | Tata ACE | Diesel | 0       | 10     | Dry Van  | OBD-IN-88914-B | 0        | 100  | 1      | 1        | greater than 0          |
         | fuel above 100    | TN-04-1794 | Tata ACE | Diesel | 1000    | 10     | Dry Van  | OBD-IN-88914-B | 0        | 150  | 1      | 1        | less than or equal\|100 |
 
+        
+// Add vehicle home terminal
     @negative @functional
     Scenario: Negative - Home terminal node dropdown
       When User clicks the Add vehicle button
       Then Home terminal node should open with options
 
+      
+//Add vehicle cancle button
     @negative @functional
     Scenario Outline: Negative - Cancel add vehicle
       When User clicks the Add vehicle button
@@ -211,6 +218,8 @@ Feature: Fleet Management
         | reg        | driver | corridor | name       |
         | TN-04-1794 | 1      | 1        | Unassigned |
 
+        
+//Edit vehicle
     @positive @integration
     Scenario Outline: Positive - edit the first vehicle
       When User clicks Edit on vehicle number <index> in the list
@@ -236,6 +245,8 @@ Feature: Fleet Management
         | index | newNumber | error       |
         | 1     |           | Please fill |
 
+        
+//Delete vehicle
     @positive @integration
     Scenario Outline: Positive - delete the first vehicle
       When User clicks Delete on vehicle number <index> in the list
@@ -247,6 +258,8 @@ Feature: Fleet Management
       Examples:
         | index | message          |
         | 1     | Vehicle deleted. |
+        
+  //Cancle delete
 
     @negative @functional
     Scenario Outline: Negative - cancel delete
@@ -259,7 +272,8 @@ Feature: Fleet Management
       Examples:
         | index |
         | 1     |
-
+        
+//Side panel tabs
     @positive @ui
     Scenario Outline: Positive - side panel tabs
       When User clicks vehicle number <index> in the list
@@ -271,7 +285,7 @@ Feature: Fleet Management
       Examples:
         | index | first       | second      | third   | text       |
         | 1     | Assignments | Maintenance | Details | Fuel level |
-
+//Side panael below 
     @negative @functional
     Scenario Outline: Negative - <button> button
       When User clicks vehicle number <index> in the list
@@ -283,3 +297,34 @@ Feature: Fleet Management
         | index | button          |
         | 1     | View Telematics |
         | 1     | Assign Dispatch |
+
+   //Map
+    @positive @ui
+    Scenario Outline: Positive - drag the map
+      When User clicks vehicle number <index> in the list
+      And User drags the map
+      Then Map should change
+
+      Examples:
+        | index |
+        | 1 |
+
+    @positive @ui
+    Scenario Outline: Positive - zoom the map with mouse
+      When User clicks vehicle number <index> in the list
+      And User scrolls on the map
+      Then Map should change
+
+      Examples:
+        | index |
+        | 1 |
+
+    @negative @ui
+    Scenario Outline: Negative - map zoom button
+      When User clicks vehicle number <index> in the list
+      And User clicks the map zoom button
+      Then Map should change
+
+      Examples:
+        | index |
+        | 1 |
