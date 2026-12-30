@@ -139,23 +139,33 @@ class FleetPage {
     return this.page.locator("//select[contains(.,'Add corridor')]/../*[not(self::select)]").filter({ hasText: name });
   }
 }
+  mapBox() {
+    return this.page.locator("xpath=//div[contains(@class,'leaflet-container')]");
+  }
+
   async mapView() {
     await this.wait();
-    return this.page.locator('.leaflet-map-pane').evaluate((map) => map.getAttribute('style') + [...map.querySelectorAll('img')].map((img) => img.src));
+    const pane = this.page.locator("xpath=//div[contains(@class,'leaflet-map-pane')]");
+    return pane.evaluate((map) => map.getAttribute('style') + [...map.querySelectorAll('img')].map((img) => img.src));
   }
 
   async dragMap() {
-    const map = this.page.locator('.leaflet-container');
+    const map = this.mapBox();
     await map.dragTo(map, { sourcePosition: { x: 200, y: 150 }, targetPosition: { x: 80, y: 80 } });
   }
 
   async scrollMap() {
-    await this.page.locator('.leaflet-container').hover();
+    await this.mapBox().hover();
     await this.page.mouse.wheel(0, -300);
   }
 
   async clickZoomIn() {
-    await this.page.locator('.leaflet-control-zoom-in').click({ force: true });
+    await this.page.locator("xpath=//a[contains(@class,'leaflet-control-zoom-in')]").click({ force: true });
+  }
+
+  async clickVehicleNumber(index) {
+    await this.page.locator(`xpath=(//input[@type='checkbox'] | //*[@role='checkbox'])[${index}]`).click();
+    await this.wait();
   }
 
 module.exports = { FleetPage };
